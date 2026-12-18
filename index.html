@@ -71,6 +71,11 @@ const SITE = {
   .rev blockquote{margin:8px 0 12px;color:var(--ink)}
   .rev figcaption{font-size:.9rem;color:var(--muted);font-weight:600}
   #reviews{border-top:1px solid var(--line)}
+  .gal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:24px}
+  .gal-grid figure{margin:0}
+  .gal-grid img{width:100%;height:260px;object-fit:cover;border-radius:12px;display:block;background:var(--line)}
+  .gal-grid figcaption{font-size:.9rem;margin-top:8px;color:inherit;opacity:.8}
+  #gallery{border-top:1px solid var(--line)}
   @media (max-width:600px){.about{grid-template-columns:1fr;gap:16px}.about .me{width:120px;height:120px}}
 
   /* header */
@@ -168,6 +173,7 @@ const SITE = {
       <a href="#classes">Classes</a>
       <a href="#books">Books</a>
       <a href="#practice">Vocabulary practice</a>
+      <a href="#gallery">Photos</a>
       <a href="#reviews">Reviews</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -324,6 +330,19 @@ const SITE = {
   </div>
 </section>
 
+<section id="gallery">
+  <div class="wrap">
+    <div class="eyebrow">Photos</div>
+    <h2>Life at Renaissance Coaching</h2>
+    <div class="gal-grid">
+      <figure><img src="photos/award.jpg" loading="lazy" width="593" height="705" alt="Sonal Ma'am receiving an award at Chandigarh University"><figcaption>Sonal Ma'am at the Chandigarh University awards</figcaption></figure>
+      <figure><img src="photos/roleplay.jpg" loading="lazy" width="518" height="705" alt="Two students doing a role play in class"><figcaption>Role-play to build speaking skills</figcaption></figure>
+      <figure><img src="photos/classroom.jpg" loading="lazy" width="999" height="705" alt="A full class of students at the Sector 20 centre"><figcaption>A class at the Sector 20 centre</figcaption></figure>
+      <figure><img src="photos/speech.jpg" loading="lazy" width="593" height="705" alt="A student giving a speech at the lectern"><figcaption>A student's speech on human rights</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section id="reviews">
   <div class="wrap">
     <div class="reviews-head">
@@ -379,7 +398,7 @@ const SITE = {
 <footer>
   <div class="wrap">
     <span>© <span id="yr"></span> Renaissance Coaching · English by Sonal Ma'am</span>
-    <span><a href="#about">About</a> · <a href="#classes">Classes</a> · <a href="#books">Books</a> · <a href="#practice">Practice</a> · <a href="#reviews">Reviews</a> · <a href="#contact">Contact</a> · <a id="ftIg" target="_blank" rel="noopener">Instagram</a> · <a id="ftYt" target="_blank" rel="noopener">YouTube</a></span>
+    <span><a href="#about">About</a> · <a href="#classes">Classes</a> · <a href="#books">Books</a> · <a href="#practice">Practice</a> · <a href="#gallery">Photos</a> · <a href="#reviews">Reviews</a> · <a href="#contact">Contact</a> · <a id="ftIg" target="_blank" rel="noopener">Instagram</a> · <a id="ftYt" target="_blank" rel="noopener">YouTube</a></span>
   </div>
 </footer>
 
