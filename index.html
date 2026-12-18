@@ -60,6 +60,10 @@ const SITE = {
   section{padding:64px 0;scroll-margin-top:64px}
   .eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px}
   .lead{color:var(--muted);max-width:62ch;margin:12px 0 0}
+  .about{display:grid;grid-template-columns:160px 1fr;gap:32px;align-items:start}
+  .about .me{width:160px;height:160px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 6px 18px rgba(27,36,64,.18)}
+  .about-facts{margin-top:18px}
+  @media (max-width:600px){.about{grid-template-columns:1fr;gap:16px}.about .me{width:120px;height:120px}}
 
   /* header */
   header{position:sticky;top:0;z-index:20;background:rgba(251,248,243,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -183,10 +187,16 @@ const SITE = {
 </div>
 
 <section id="about" class="alt">
-  <div class="wrap">
-    <div class="eyebrow">About</div>
-    <h2>Meet Sonal Ma'am</h2>
-    <p class="lead">Sonal Ma'am has been teaching for about 20 years. She holds an MBA and is a certified communication and English coach. She writes the Arsenal books herself and teaches every class at Renaissance Coaching, in simple English with Hindi explanations wherever they help.</p>
+  <div class="wrap about">
+    <img class="me" src="sonal.jpg" alt="Sonal Goyal (Sonal Ma'am)" width="160" height="160" loading="lazy">
+    <div>
+      <div class="eyebrow">About</div>
+      <h2>Meet Sonal Ma'am</h2>
+      <p class="lead">Sonal Goyal, known to her students as Sonal Ma'am, has been teaching English for over 20 years. She holds an MBA in HR and marketing and is a certified communication and English coach.</p>
+      <p class="lead">She runs Renaissance Coaching in Sector 20, Panchkula, with classes at the centre and online, and also mentors NDA aspirants in English at a defence boarding school. Her students range from young learners in grammar weekend classes to NDA, CUET and CBSE board aspirants, and adults learning to speak English with confidence.</p>
+      <p class="lead">She has written the Arsenal books for defence aspirants (Vocabulary Arsenal, Vocabulary Arsenal Advanced and Grammar Arsenal) and Gateway English for CUET UG. She teaches in simple English, with Hindi explanations wherever they help.</p>
+      <ul class="facts about-facts"><li>20+ years of teaching</li><li>MBA</li><li>Certified communication coach</li><li>Author of 4 books</li></ul>
+    </div>
   </div>
 </section>
 
