@@ -33,12 +33,12 @@ const SITE = {
   instagram: "https://www.instagram.com/renaissance_coaching/",
   youtube: "https://www.youtube.com/@renaissance_coaching",
   buy: {                // Amazon / shop link for each book ("" = order on WhatsApp)
-    "Vocabulary Arsenal": "",
-    "Vocabulary Arsenal Advanced": "",
-    "Grammar Arsenal": "",
+    "Vocabulary Arsenal": "https://www.amazon.in/dp/9334605944",
+    "Vocabulary Arsenal Advanced": "https://www.amazon.in/dp/9334617144",
+    "Grammar Arsenal": "https://www.amazon.in/dp/9334639725",
     "PYQ Arsenal": "",
     "Calendar Arsenal 2027": "",
-    "Gateway English: CUET UG": "",
+    "Gateway English: CUET UG": "https://www.amazon.in/dp/933466066X",
     "The Examiner's Eye: CBSE Class 10 English": ""
   }
 };
@@ -392,7 +392,7 @@ const SITE = {
   document.querySelectorAll("[data-book]").forEach(a => {
     const name = a.dataset.book, url = (SITE.buy || {})[name];
     a.href = url || waLink("Hello Sonal Ma'am, I would like to order " + name + ".");
-    if (!url) a.textContent = "Order on WhatsApp";
+    a.textContent = url ? (url.includes("amazon.") ? "Buy on Amazon" : "Get this book") : "Order on WhatsApp";
     ext(a);
   });
 
