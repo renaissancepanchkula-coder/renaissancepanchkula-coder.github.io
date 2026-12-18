@@ -63,6 +63,14 @@ const SITE = {
   .about{display:grid;grid-template-columns:160px 1fr;gap:32px;align-items:start}
   .about .me{width:160px;height:160px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 6px 18px rgba(27,36,64,.18)}
   .about-facts{margin-top:18px}
+  .reviews-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+  .stars{color:var(--gold);letter-spacing:2px}
+  .rating{font-weight:700}
+  .rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+  .rev{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0}
+  .rev blockquote{margin:8px 0 12px;color:var(--ink)}
+  .rev figcaption{font-size:.9rem;color:var(--muted);font-weight:600}
+  #reviews{border-top:1px solid var(--line)}
   @media (max-width:600px){.about{grid-template-columns:1fr;gap:16px}.about .me{width:120px;height:120px}}
 
   /* header */
@@ -160,6 +168,7 @@ const SITE = {
       <a href="#classes">Classes</a>
       <a href="#books">Books</a>
       <a href="#practice">Vocabulary practice</a>
+      <a href="#reviews">Reviews</a>
       <a href="#contact">Contact</a>
     </nav>
     <a class="btn small wa" data-wa="Hello Sonal Ma'am, I would like to know about your English classes.">Enquire</a>
@@ -315,6 +324,25 @@ const SITE = {
   </div>
 </section>
 
+<section id="reviews">
+  <div class="wrap">
+    <div class="reviews-head">
+      <div>
+        <div class="eyebrow">Google reviews</div>
+        <h2>What students and parents say</h2>
+        <p class="lead"><span class="stars">★★★★★</span> <span class="rating">5.0 on Google</span> from 55 reviews</p>
+      </div>
+      <a class="btn ghost" id="revBtn" target="_blank" rel="noopener">Read all reviews on Google</a>
+    </div>
+    <div class="rev-grid">
+      <figure class="rev"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>“I joined Renaissance English Coaching for their Spoken English Program… In just two months, my fluency improved drastically, and I finally feel confident speaking English in everyday conversations.”</blockquote><figcaption>Vaibhav, spoken English and interview prep</figcaption></figure>
+      <figure class="rev"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>“Sonal mam explains everything clearly and supports students patiently. The YouTube videos are also very useful and easy to understand. And she had also guided me in my CUET UG English exam.”</blockquote><figcaption>Raghav, CUET UG student</figcaption></figure>
+      <figure class="rev"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>“In a very short time, my son regained his confidence in English and prepared so well, which helped him achieve an excellent score. It truly felt like magic for us.”</blockquote><figcaption>Madhur, parent of a Class 10 student</figcaption></figure>
+      <figure class="rev"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>“The classes were highly interactive, which really helped boost my confidence in speaking and writing. The teacher explained complex grammar rules in a way that was very easy to understand.”</blockquote><figcaption>Taniya, English course student</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section id="contact" class="alt">
   <div class="wrap">
     <div class="eyebrow">Contact</div>
@@ -351,7 +379,7 @@ const SITE = {
 <footer>
   <div class="wrap">
     <span>© <span id="yr"></span> Renaissance Coaching · English by Sonal Ma'am</span>
-    <span><a href="#about">About</a> · <a href="#classes">Classes</a> · <a href="#books">Books</a> · <a href="#practice">Practice</a> · <a href="#contact">Contact</a> · <a id="ftIg" target="_blank" rel="noopener">Instagram</a> · <a id="ftYt" target="_blank" rel="noopener">YouTube</a></span>
+    <span><a href="#about">About</a> · <a href="#classes">Classes</a> · <a href="#books">Books</a> · <a href="#practice">Practice</a> · <a href="#reviews">Reviews</a> · <a href="#contact">Contact</a> · <a id="ftIg" target="_blank" rel="noopener">Instagram</a> · <a id="ftYt" target="_blank" rel="noopener">YouTube</a></span>
   </div>
 </footer>
 
@@ -386,6 +414,8 @@ const SITE = {
   ext(v);
 
   if (SITE.address) document.getElementById("addr").textContent = SITE.address;
+  const rv = document.getElementById("revBtn");
+  if (SITE.mapsUrl) { rv.href = SITE.mapsUrl; } else { rv.hidden = true; }
   const m = document.getElementById("mapBtn");
   if (SITE.mapsUrl) { m.href = SITE.mapsUrl; m.hidden = false; }
   document.getElementById("igBtn").href = SITE.instagram;
